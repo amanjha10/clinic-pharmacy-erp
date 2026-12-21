@@ -1,5 +1,20 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Setup
+
+Node.js 24 is required (`engines.node` is `24.x`).
+
+Copy environment values, then start the app:
+
+```bash
+cp .env.example .env.local
+npm run dev
+```
+
+Fill in MongoDB, Auth0, and AWS S3 values in `.env.local`. Auth0 callback, logout, and web origin URLs for local development are `http://localhost:3000/auth/callback`, `http://localhost:3000`, and `http://localhost:3000`. Generate `AUTH0_SECRET` with `openssl rand -hex 32`.
+
+Commits on feature branches should use the `PH` ticket prefix, for example `feat(PH-123): add inventory`. The branch name should contain the same ticket, such as `feature/PH-123-inventory`.
+
 ## Getting Started
 
 First, run the development server:

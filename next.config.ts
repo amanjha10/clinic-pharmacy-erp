@@ -1,7 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
+  serverExternalPackages: ["mongoose"],
   turbopack: {
     rules: {
       "*.css": {

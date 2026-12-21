@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+
+# feature/PH-123-something => 123
+local_branch_name="$(git rev-parse --abbrev-ref HEAD)"
+ticket_number="$(cut -d'-' -f2 <<<"$local_branch_name")"
+
+commit_msg="$(cat "$1")"
+commit_regex="^(feat|fix|chore|refactor|test|style|docs|ci)\((PH|ph)-${ticket_number}\)"
+
+error_msg="Aborting commit. Incorrect commit message. Your commit message should have a SCOPE and Ticket (e.g., feat(PH-${ticket_number})).
+The ticket number should match the branch name, which maps to the JIRA issue.
+Allowed scopes:
+feat
+fix
+chore
+refactor
+test
+style
+docs
+ci"
+
+if [[ "$commit_msg" =~ $commit_regex ]]; then
+  echo "Commit message matches PH-${ticket_number}."
+else
+  printf '%s\n' "$error_msg"
+  exit 1
+fi
