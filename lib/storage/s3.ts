@@ -6,21 +6,13 @@ import {
 } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
+import { getEnv } from "@/lib/env";
+
 import type { StorageProvider, StoredObject, UploadInput } from "./types";
 
-const getRequiredEnv = (name: string) => {
-  const value = process.env[name];
-
-  if (!value) {
-    throw new Error(`Please define the ${name} environment variable`);
-  }
-
-  return value;
-};
-
 export const createS3Storage = (): StorageProvider => {
-  const bucket = getRequiredEnv("AWS_S3_BUCKET");
-  const region = getRequiredEnv("AWS_REGION");
+  const bucket = getEnv("AWS_S3_BUCKET");
+  const region = getEnv("AWS_REGION");
   const client = new S3Client({ region });
 
   return {

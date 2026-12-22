@@ -1,8 +1,10 @@
+import { getEnv } from "@/lib/env";
+
 export const isAuth0Configured = () => {
   return Boolean(
-    process.env.AUTH0_DOMAIN &&
-    process.env.AUTH0_CLIENT_ID &&
-    process.env.AUTH0_CLIENT_SECRET &&
-    process.env.AUTH0_SECRET,
+    getEnv("AUTH0_DOMAIN") &&
+    getEnv("AUTH0_CLIENT_ID") &&
+    getEnv("AUTH0_CLIENT_SECRET") &&
+    getEnv("AUTH0_SECRET"),
   );
 };
