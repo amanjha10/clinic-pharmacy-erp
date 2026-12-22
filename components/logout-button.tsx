@@ -1,7 +1,7 @@
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-const LogoutButton = () => {
+export const LogoutButton = () => {
   return (
     <a
       href="/auth/logout"
@@ -11,5 +11,3 @@ const LogoutButton = () => {
     </a>
   );
 };
-
-export default LogoutButton;

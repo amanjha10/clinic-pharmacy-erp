@@ -1,7 +1,7 @@
 import { Pill } from "lucide-react";
 
-import LoginButton from "@/components/LoginButton";
-import LogoutButton from "@/components/LogoutButton";
+import { LoginButton } from "@/components/login-button";
+import { LogoutButton } from "@/components/logout-button";
 import { isAuth0Configured } from "@/lib/auth0-config";
 
 const Home = async () => {

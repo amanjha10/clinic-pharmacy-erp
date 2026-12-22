@@ -1,13 +1,9 @@
 import mongoose from "mongoose";
 
-const MONGODB_URI = process.env.MONGODB_URI;
+import { getEnv } from "@/lib/env";
 
 const dbConnect = async () => {
-  if (!MONGODB_URI) {
-    throw new Error("Please define the MONGODB_URI environment variable");
-  }
-
-  await mongoose.connect(MONGODB_URI);
+  await mongoose.connect(getEnv("MONGODB_URI"));
   return mongoose;
 };
 

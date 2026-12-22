@@ -1,10 +1,12 @@
+import { getEnv } from "@/lib/env";
+
 import { createS3Storage } from "./s3";
 import type { StorageProvider } from "./types";
 
 export type { StorageProvider, StoredObject, UploadInput } from "./types";
 
 export const getStorage = (): StorageProvider => {
-  const provider = process.env.STORAGE_PROVIDER ?? "s3";
+  const provider = getEnv("STORAGE_PROVIDER");
 
   switch (provider) {
     case "s3":
